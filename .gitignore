@@ -11,3 +11,7 @@ docs/github-commit-plan.md
 docs/report-draft.md
 docs/report-final-*.md
 docs/report-final-*.pdf
+.env
+data/incidents.json
+data/runs.json
+dhl_report_A23CS4007.pdf

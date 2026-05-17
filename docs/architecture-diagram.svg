@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+  <title id="title">DHL Incident Desk Architecture Diagram</title>
+  <desc id="desc">Architecture diagram showing users, frontend, API server, JSON data store, uploaded files, UiPath bot, input sources, and RPA run logs.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f6f8fb; }
+      .title { font: 700 26px Arial, Helvetica, sans-serif; fill: #16324f; }
+      .subtitle { font: 400 14px Arial, Helvetica, sans-serif; fill: #5c6b7b; }
+      .box { fill: #ffffff; stroke: #2f5d87; stroke-width: 2.5; rx: 18; ry: 18; }
+      .box-alt { fill: #eef6ff; stroke: #2f5d87; stroke-width: 2.5; rx: 18; ry: 18; }
+      .box-rpa { fill: #eefcf5; stroke: #25724d; stroke-width: 2.5; rx: 18; ry: 18; }
+      .box-store { fill: #fff8eb; stroke: #9a6a12; stroke-width: 2.5; rx: 18; ry: 18; }
+      .label { font: 700 20px Arial, Helvetica, sans-serif; fill: #16324f; }
+      .label-small { font: 400 16px Arial, Helvetica, sans-serif; fill: #2f4256; }
+      .arrow { stroke: #355f87; stroke-width: 3.5; fill: none; }
+      .arrow-rpa { stroke: #25724d; stroke-width: 3.5; fill: none; }
+      .legend { font: 400 13px Arial, Helvetica, sans-serif; fill: #607082; }
+    </style>
+    <marker id="arrowhead-blue" markerWidth="14" markerHeight="10" refX="11" refY="5" orient="auto">
+      <polygon points="0 0, 14 5, 0 10" fill="#355f87" />
+    </marker>
+    <marker id="arrowhead-green" markerWidth="14" markerHeight="10" refX="11" refY="5" orient="auto">
+      <polygon points="0 0, 14 5, 0 10" fill="#25724d" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="620" />
+
+  <text class="title" x="70" y="60">Delivery Incident Desk Architecture</text>
+  <text class="subtitle" x="70" y="88">Scenario 2 - AI-Enhanced Incident Reporting &amp; Resolution System</text>
+
+  <rect class="box" x="80" y="220" width="220" height="90" />
+  <text class="label" x="190" y="255" text-anchor="middle">Editor / Reviewer</text>
+  <text class="label-small" x="190" y="283" text-anchor="middle">User</text>
+
+  <rect class="box-alt" x="390" y="205" width="290" height="120" />
+  <text class="label" x="535" y="250" text-anchor="middle">Web Frontend</text>
+  <text class="label-small" x="535" y="280" text-anchor="middle">HTML / CSS / JavaScript</text>
+
+  <rect class="box-alt" x="770" y="205" width="280" height="120" />
+  <text class="label" x="910" y="250" text-anchor="middle">Express API Server</text>
+  <text class="label-small" x="910" y="280" text-anchor="middle">CRUD, auth, uploads, run logs</text>
+
+  <rect class="box-store" x="1110" y="120" width="230" height="105" />
+  <text class="label" x="1225" y="160" text-anchor="middle">JSON Data Store</text>
+  <text class="label-small" x="1225" y="190" text-anchor="middle">incidents.json</text>
+  <text class="label-small" x="1225" y="212" text-anchor="middle">runs.json</text>
+
+  <rect class="box-store" x="1110" y="265" width="230" height="95" />
+  <text class="label" x="1225" y="305" text-anchor="middle">Uploaded Files</text>
+  <text class="label-small" x="1225" y="333" text-anchor="middle">/uploads</text>
+
+  <rect class="box-rpa" x="760" y="415" width="300" height="110" />
+  <text class="label" x="910" y="458" text-anchor="middle">UiPath Bot</text>
+  <text class="label-small" x="910" y="488" text-anchor="middle">duplicate checks, API calls, summaries</text>
+
+  <rect class="box-rpa" x="400" y="430" width="240" height="90" />
+  <text class="label" x="520" y="468" text-anchor="middle">Input Sources</text>
+  <text class="label-small" x="520" y="496" text-anchor="middle">Drive / Inbox Export Folder</text>
+
+  <rect class="box-store" x="1110" y="430" width="230" height="95" />
+  <text class="label" x="1225" y="470" text-anchor="middle">RPA Run Logs</text>
+  <text class="label-small" x="1225" y="498" text-anchor="middle">created, duplicate, failed</text>
+
+  <line class="arrow" x1="300" y1="265" x2="390" y2="265" marker-end="url(#arrowhead-blue)" />
+  <line class="arrow" x1="680" y1="265" x2="770" y2="265" marker-end="url(#arrowhead-blue)" />
+  <line class="arrow" x1="1050" y1="235" x2="1110" y2="180" marker-end="url(#arrowhead-blue)" />
+  <line class="arrow" x1="1048" y1="292" x2="1110" y2="312" marker-end="url(#arrowhead-blue)" />
+
+  <line class="arrow-rpa" x1="640" y1="475" x2="760" y2="475" marker-end="url(#arrowhead-green)" />
+  <line class="arrow-rpa" x1="910" y1="415" x2="910" y2="325" marker-end="url(#arrowhead-green)" />
+  <line class="arrow-rpa" x1="1060" y1="475" x2="1110" y2="475" marker-end="url(#arrowhead-green)" />
+
+  <text class="legend" x="80" y="575">Blue arrows: user-facing application flow</text>
+  <text class="legend" x="390" y="575">Green arrows: automation / RPA flow</text>
+</svg>

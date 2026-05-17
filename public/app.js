@@ -12,10 +12,12 @@ const detailForm = document.getElementById('detailForm');
 const emptyDetail = document.getElementById('emptyDetail');
 const statusBtn = document.getElementById('statusBtn');
 const deleteBtn = document.getElementById('deleteBtn');
+const aiDraftBtn = document.getElementById('aiDraftBtn');
 const attachmentBox = document.getElementById('attachmentBox');
 const runRows = document.getElementById('runRows');
 const refreshRunsBtn = document.getElementById('refreshRunsBtn');
 const toast = document.getElementById('toast');
+let aiEnabled = false;
 
 const sourceSelects = [
   document.getElementById('sourceChannel'),
@@ -44,6 +46,12 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
 
 async function init() {
   const meta = await api('/api/meta');
+  aiEnabled = Boolean(meta.AI_ENABLED);
+  if (!aiEnabled) {
+    aiDraftBtn.disabled = true;
+    aiDraftBtn.title = 'AI drafting is currently unavailable.';
+  }
+
   fillOptions(sourceSelects, meta.SOURCE_CHANNELS);
   fillOptions(prioritySelects, meta.PRIORITY);
   fillStatusOptions(statusSelects, meta.STATUS);
@@ -68,6 +76,36 @@ createForm.addEventListener('submit', async (event) => {
     await loadIncidents();
   } catch (error) {
     toastMsg(error.message, true);
+  }
+});
+
+aiDraftBtn.addEventListener('click', async () => {
+  const rawText = String(createForm.elements.rawText.value || '').trim();
+  if (!rawText) {
+    toastMsg('Please provide Raw Text first for AI drafting.', true);
+    return;
+  }
+
+  try {
+    aiDraftBtn.disabled = true;
+    aiDraftBtn.textContent = 'Generating...';
+    const ai = await api('/api/ai/draft', {
+      method: 'POST',
+      body: JSON.stringify({ rawText })
+    });
+
+    createForm.elements.title.value = ai.title || '';
+    createForm.elements.description.value = ai.detailedDescription || ai.summary || '';
+    createForm.elements.tags.value = Array.isArray(ai.tags) ? ai.tags.join(', ') : '';
+    if (ai.priority) {
+      createForm.elements.priority.value = ai.priority;
+    }
+    toastMsg('AI draft generated and applied.');
+  } catch (error) {
+    toastMsg(error.message, true);
+  } finally {
+    aiDraftBtn.disabled = !aiEnabled;
+    aiDraftBtn.textContent = 'AI Suggest Draft';
   }
 });
 

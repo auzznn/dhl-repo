@@ -15,11 +15,13 @@ A web-based Incident Reporting & Resolution System aligned to:
 - Viewer page with search and filters (`q`, `tag`, `date`, `creator`, `status`)
 - Full CRUD API with JSON
 - RPA run logging endpoint
+- Optional AI draft helper (`title`, `summary`, `tags`, `priority`) from raw incident text via OpenCode SDK
 - JSON persistence (`data/incidents.json`, `data/runs.json`)
 
 ## API Endpoints
 - `GET /api/health`
 - `GET /api/meta`
+- `POST /api/ai/draft`
 - `POST /api/incidents`
 - `GET /api/incidents`
 - `GET /api/incidents/:id`
@@ -33,6 +35,41 @@ A web-based Incident Reporting & Resolution System aligned to:
 - Web/API requests require header: `x-user: <name>:<role>`
 - RPA bot access allowed using header: `x-rpa-key: <key>`
 - `RPA_API_KEY` defaults to `demo-rpa-key`
+
+## Optional AI Setup (OpenCode SDK)
+To enable AI drafting in the Upload Console:
+
+1. Create local env file from template:
+```bash
+cp .env.example .env
+```
+
+2. Fill your provider API key in `.env` (for example `OPENAI_API_KEY`).
+
+3. If your OpenCode server is protected, also set:
+```env
+OPENCODE_SERVER_USERNAME=opencode
+OPENCODE_SERVER_PASSWORD=your_server_password
+```
+
+4. Install dependencies:
+```bash
+npm install
+```
+
+5. Start this app:
+```bash
+npm start
+```
+
+Default behavior:
+- app connects to `OPENCODE_BASE_URL` (default `http://localhost:4096`)
+- if your OpenCode server requires auth, app sends HTTP Basic auth using `OPENCODE_SERVER_USERNAME/OPENCODE_SERVER_PASSWORD`
+
+Optional manual-server mode:
+```bash
+OPENCODE_AUTO_START=false OPENCODE_BASE_URL=http://localhost:4096 npm start
+```
 
 ## Run
 ```bash
