@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DHL Incident Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Delivery Incident Desk</h1>
+        <p>DHL Scenario 2 - Incident Reporting & Resolution</p>
+      </div>
+      <div class="topbar-right">
+        <div id="actorBadge"></div>
+        <button id="logoutBtn" class="danger-outline">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Upload Console</h2>
+        <form id="createForm" class="grid-form">
+          <label>
+            Title
+            <input type="text" name="title" placeholder="Late delivery at KL hub" />
+          </label>
+
+          <label>
+            Source Channel
+            <select name="sourceChannel" id="sourceChannel"></select>
+          </label>
+
+          <label>
+            Priority
+            <select name="priority" id="priority"></select>
+          </label>
+
+          <label>
+            Initial Status
+            <select name="status" id="status"></select>
+          </label>
+
+          <label class="full">
+            Description
+            <textarea name="description" rows="4" placeholder="Incident details from staff or customer support"></textarea>
+          </label>
+
+          <label class="full">
+            Raw Text Input (for copied chat/email content)
+            <textarea name="rawText" rows="4" placeholder="Paste unstructured text here"></textarea>
+          </label>
+
+          <label>
+            Tags (comma-separated)
+            <input type="text" name="tags" placeholder="late-delivery, customer-complaint" />
+          </label>
+
+          <label>
+            Attachment (.txt/.pdf/.docx/.png/.jpg)
+            <input type="file" name="attachment" />
+          </label>
+
+          <button type="submit" class="full">Create Incident</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Viewer & Filters</h2>
+        <form id="filterForm" class="filter-row">
+          <input type="text" name="q" placeholder="Search title/description" />
+          <input type="text" name="tag" placeholder="Tag" />
+          <input type="text" name="creator" placeholder="Creator" />
+          <select name="status" id="filterStatus">
+            <option value="">All Status</option>
+          </select>
+          <input type="date" name="dateFrom" />
+          <input type="date" name="dateTo" />
+          <button type="submit">Apply</button>
+          <button type="button" id="resetFilterBtn">Reset</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Creator</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="incidentRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="detailCard">
+        <h2>Incident Detail</h2>
+        <form id="detailForm" class="grid-form hidden">
+          <input type="hidden" name="id" />
+
+          <label>
+            Title
+            <input type="text" name="title" required />
+          </label>
+
+          <label>
+            Source Channel
+            <select name="sourceChannel" id="detailSource"></select>
+          </label>
+
+          <label>
+            Priority
+            <select name="priority" id="detailPriority"></select>
+          </label>
+
+          <label>
+            Status
+            <select name="status" id="detailStatus"></select>
+          </label>
+
+          <label class="full">
+            Description
+            <textarea name="description" rows="4"></textarea>
+          </label>
+
+          <label class="full">
+            Tags (comma-separated)
+            <input type="text" name="tags" />
+          </label>
+
+          <div class="detail-actions full">
+            <button type="submit">Save Changes (PUT)</button>
+            <button type="button" id="statusBtn">Move to IN_REVIEW</button>
+            <button type="button" id="deleteBtn" class="danger">Delete</button>
+          </div>
+
+          <div id="attachmentBox" class="full"></div>
+        </form>
+        <p id="emptyDetail">Select one incident from the table to view details.</p>
+      </section>
+
+      <section class="card">
+        <h2>RPA Run Logs</h2>
+        <button id="refreshRunsBtn">Refresh Runs</button>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Started</th>
+                <th>Created</th>
+                <th>Updated</th>
+                <th>Duplicates</th>
+                <th>Failed</th>
+                <th>Log</th>
+              </tr>
+            </thead>
+            <tbody id="runRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
