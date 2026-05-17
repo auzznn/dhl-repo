@@ -1,0 +1,26 @@
+{
+  "name": "dhl-incident-reporting-system",
+  "version": "1.0.0",
+  "description": "SECJ3483 Scenario 2 - AI-Enhanced Incident Reporting & Resolution System",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "smoke": "node scripts/smoke-test.js",
+    "rpa:simulate": "node scripts/rpa-simulate.js"
+  },
+  "keywords": [
+    "secj3483",
+    "dhl",
+    "incident",
+    "rpa"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.2",
+    "uuid": "^11.0.5"
+  }
+}

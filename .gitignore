@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+uploads/*
+!uploads/.gitkeep
+npm-debug.log*
+rpa-test-input/
+sw-RPA Workflow-*.txt
+Assignment Instructions.pdf
+context.md
+docs/github-commit-plan.md
+docs/report-draft.md
